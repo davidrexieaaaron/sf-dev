@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__Tab</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="showIcons" type="Boolean" description="Whether to show header icons" default="true" required="false"/>
+            <property name="incomeAmount" type="Integer" description="Income amount to display" default="12345" required="false"/>
+            <property name="digitalActivityStatus" type="String" description="Digital activity status text" default="Enrolled in Online Banking" required="false"/>
+            <property name="medicalCheckupEnabled" type="Boolean" description="Whether medical checkup is enabled" default="true" required="false"/>
+        </targetConfig>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__FlowScreen">
+            <property name="showIcons" type="Boolean" description="Whether to show header icons" default="true" required="false"/>
+            <property name="incomeAmount" type="Integer" description="Income amount to display" default="12345" required="false"/>
+            <property name="digitalActivityStatus" type="String" description="Digital activity status text" default="Enrolled in Online Banking" required="false"/>
+            <property name="medicalCheckupEnabled" type="Boolean" description="Whether medical checkup is enabled" default="true" required="false"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,79 @@
+<template>
+    <div class="dashboard-container">
+        <!-- Top light blue border -->
+        <div class="top-border"></div>
+        
+        <!-- Main white card content -->
+        <div class="main-card">
+            <!-- Section 1: Income -->
+            <div class="section">
+                <h2 class="section-title">Income</h2>
+                <p class="section-text">Total income $12,345</p>
+            </div>
+            
+            <!-- Horizontal separator -->
+            <div class="separator"></div>
+            
+            <!-- Section 2: Digital Activity -->
+            <div class="section">
+                <p class="section-text">Enrolled in Online Banking</p>
+            </div>
+            
+            <!-- Horizontal separator -->
+            <div class="separator"></div>
+            
+            <!-- Section 3: Medical Health Checkup -->
+            <div class="section">
+                <h2 class="section-title">Medical Health Checkup</h2>
+                <lightning-button 
+                    variant="brand" 
+                    label="Launch Medical Health Checkup" 
+                    onclick={handleMedicalCheckup}
+                    class="medical-button">
+                </lightning-button>
+            </div>
+            
+            <!-- Horizontal separator -->
+            <div class="separator"></div>
+            
+            <!-- Section 4: Recommended Priorities -->
+            <div class="section">
+                <h2 class="section-title">Recommended Priorities</h2>
+                <div class="priorities-list">
+                    <div class="priority-item">
+                        <lightning-icon 
+                            icon-name="utility:check" 
+                            size="x-small" 
+                            variant="inverse"
+                            class="check-icon">
+                        </lightning-icon>
+                        <span class="priority-text">Abc</span>
+                    </div>
+                    <div class="priority-item">
+                        <lightning-icon 
+                            icon-name="utility:check" 
+                            size="x-small" 
+                            variant="inverse"
+                            class="check-icon">
+                        </lightning-icon>
+                        <span class="priority-text">Kbc</span>
+                    </div>
+                    <div class="priority-item">
+                        <lightning-icon 
+                            icon-name="utility:check" 
+                            size="x-small" 
+                            variant="inverse"
+                            class="check-icon">
+                        </lightning-icon>
+                        <span class="priority-text">Name</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom light blue border -->
+        <div class="bottom-border"></div>
+    </div>
+    
+    <lightning-spinner if:true={isLoading} alternative-text="Loading dashboard..." size="medium"></lightning-spinner>
+</template>

@@ -1,0 +1,193 @@
+/* Balance Sheet Component Styles */
+.balance-sheet-container {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header and Footer Bands - Light Blue */
+.header-band,
+.footer-band {
+    height: 8px;
+    background: #E0F2F7;
+    flex-shrink: 0;
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Title Section */
+.title-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.title-icon {
+    width: 48px;
+    height: 48px;
+    background: #666666;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.title-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #FFFFFF;
+}
+
+.title-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.main-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333333;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.update-date {
+    font-size: 14px;
+    color: #666666;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Financial Summary Section */
+.financial-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    align-items: start;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+    padding: 24px 16px;
+    border-radius: 6px;
+    background: #FAFAFA;
+    transition: all 0.2s ease;
+}
+
+.summary-card:hover {
+    background: #F5F5F5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.category-label {
+    font-size: 16px;
+    font-weight: 500;
+    color: #666666;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.amount {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333333;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 24px;
+        gap: 32px;
+    }
+    
+    .title-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .title-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .main-title {
+        font-size: 24px;
+    }
+    
+    .financial-summary {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .summary-card {
+        padding: 20px 16px;
+    }
+    
+    .amount {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-content {
+        padding: 20px;
+        gap: 28px;
+    }
+    
+    .main-title {
+        font-size: 22px;
+    }
+    
+    .summary-card {
+        padding: 16px 12px;
+    }
+    
+    .category-label {
+        font-size: 14px;
+    }
+    
+    .amount {
+        font-size: 18px;
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .balance-sheet-container {
+        border: 2px solid #000000;
+    }
+    
+    .summary-card {
+        border: 1px solid #000000;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .summary-card {
+        transition: none;
+    }
+    
+    .summary-card:hover {
+        transform: none;
+    }
+}

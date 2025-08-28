@@ -1,0 +1,65 @@
+<template>
+    <lightning-card title="Account Search">
+        <div class="slds-p-horizontal_small slds-p-top_small">
+            <lightning-input type="search" label="Search Accounts by Name" value={searchTerm} onchange={handleInput} placeholder="Type to search...">
+            </lightning-input>
+        </div>
+        
+        <div class="slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+        
+        <!-- Pagination Controls -->
+        <div class="slds-p-horizontal_small slds-p-bottom_small">
+            <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center slds-p-vertical_small">
+                <!-- Page Info -->
+                <div class="slds-col slds-size_1-of-3 slds-text-align_left">
+                    <span class="slds-text-body_small">{pageInfo}</span>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="slds-col slds-size_1-of-3 slds-text-align_center">
+                    <lightning-button-group>
+                        <lightning-button 
+                            label="First" 
+                            onclick={handleFirstPage} 
+                            disabled={isFirstPageDisabled}
+                            variant="brand-outline">
+                        </lightning-button>
+                        <lightning-button 
+                            label="Previous" 
+                            onclick={handlePreviousPage} 
+                            disabled={isPreviousPageDisabled}
+                            variant="brand-outline">
+                        </lightning-button>
+                        <lightning-button 
+                            label="Next" 
+                            onclick={handleNextPage} 
+                            disabled={isNextPageDisabled}
+                            variant="brand-outline">
+                        </lightning-button>
+                        <lightning-button 
+                            label="Last" 
+                            onclick={handleLastPage} 
+                            disabled={isLastPageDisabled}
+                            variant="brand-outline">
+                        </lightning-button>
+                    </lightning-button-group>
+                </div>
+                
+                <!-- Page Size Info -->
+                <div class="slds-col slds-size_1-of-3 slds-text-align_right">
+                    <span class="slds-text-body_small">Page {currentPage} of {totalPages}</span>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+</template>

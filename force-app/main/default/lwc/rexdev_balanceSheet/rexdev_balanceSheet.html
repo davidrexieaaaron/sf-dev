@@ -1,0 +1,45 @@
+<template>
+    <div class="balance-sheet-container">
+        <!-- Header Band -->
+        <div class="header-band"></div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Title Section -->
+            <div class="title-section">
+                <div class="title-icon">
+                    <lightning-icon 
+                        icon-name="utility:chart" 
+                        size="medium" 
+                        variant="inverse">
+                    </lightning-icon>
+                </div>
+                <div class="title-text">
+                    <h1 class="main-title">Balance Sheet</h1>
+                    <p class="update-date">Updated {formattedDate}</p>
+                </div>
+            </div>
+            
+            <!-- Financial Summary -->
+            <div class="financial-summary">
+                <div class="summary-card assets">
+                    <h3 class="category-label">Assets</h3>
+                    <div class="amount">{formattedAssets}</div>
+                </div>
+                
+                <div class="summary-card liabilities">
+                    <h3 class="category-label">Liabilities</h3>
+                    <div class="amount">{formattedLiabilities}</div>
+                </div>
+                
+                <div class="summary-card net-worth">
+                    <h3 class="category-label">Net Worth</h3>
+                    <div class="amount">{formattedNetWorth}</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Band -->
+        <div class="footer-band"></div>
+    </div>
+</template>
