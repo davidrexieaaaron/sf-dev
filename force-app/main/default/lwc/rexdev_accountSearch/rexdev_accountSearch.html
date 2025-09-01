@@ -1,0 +1,31 @@
+<template>
+    <lightning-card title="Account Search" icon-name="standard:account">
+        <div class="slds-m-around_medium">
+            <!-- Search Input -->
+            <lightning-input
+                type="search"
+                onchange={handleSearchChange}
+                label="Search Accounts"
+                placeholder="Type to search accounts..."
+                class="slds-m-bottom_small">
+            </lightning-input>
+
+            <!-- Data Table -->
+            <template if:true={accounts}>
+                <lightning-datatable
+                    key-field="Id"
+                    data={accounts}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+
+            <!-- Error Message -->
+            <template if:true={error}>
+                <div class="slds-text-color_error">
+                    An error occurred while loading the accounts: {error.body.message}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
